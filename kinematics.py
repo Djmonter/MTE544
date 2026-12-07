@@ -23,12 +23,12 @@ class mecanum_kinematics:
         # TODO Part 1: implement the inverse kinematics
         # (body twist -> wheel angular velocities in order).
 
-        fl = 1/r * (vx - vy + (-self.lx)*(self.ly)*w
-        fr = 1/r * (vx + vy + (self.lx)*(self.ly)*w
-        rl = 1/r * (vx + vy + (-self.lx)*(-self.ly)*w
-        rr = 1/r * (vx - vy + (self.lx)*(-self.ly)*w
+        fl = 1/self.r * (vx - vy + (-self.lx+self.ly)*w)
+        fr = 1/self.r * (vx + vy + (self.lx+self.ly)*w)
+        rl = 1/self.r * (vx + vy + (-self.lx-self.ly)*w)
+        rr = 1/self.r * (vx - vy + (self.lx-self.ly)*w)
         
-        return np.array([fl fr rl rr])
+        return np.array([fl, fr, rl, rr])
 
 
     # Scale ALL the wheels by the same factor so that the fastest one respects
