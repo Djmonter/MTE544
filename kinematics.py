@@ -22,10 +22,16 @@ class mecanum_kinematics:
     def inverse_kinematics(self, vx, vy, w):
         # TODO Part 1: implement the inverse kinematics
         # (body twist -> wheel angular velocities in order).
+        # u = 1/r [1 tan(gamma)] [ c(0) s(0) -y] q.
+        #                         -s(0) c(0)  x
 
+        # front left wheel speed
         fl = 1/self.r * (vx - vy + (-self.lx+self.ly)*w)
+        # front right wheel speed
         fr = 1/self.r * (vx + vy + (self.lx+self.ly)*w)
+        # rear left wheel speed
         rl = 1/self.r * (vx + vy + (-self.lx-self.ly)*w)
+        # rear right wheel speed
         rr = 1/self.r * (vx - vy + (self.lx-self.ly)*w)
         
         return np.array([fl, fr, rl, rr])
